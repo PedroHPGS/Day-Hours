@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Hours</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+
+    <style>
+        /* reinicia atributos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            transition: background-color 0.5s ease;
+            color: #ffffff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 5%;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.548);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+
+        /* Tablets e celulares grandes*/
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem;
+            }
+
+            .box {
+                width: 95%;
+                padding: 7%;
+            }
+
+            h1 {
+                font-size: 2.7rem;
+            }
+
+            p {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Celulares pequenos e retrato*/
+        @media (max-width: 480px) {
+            .box {
+                padding: 8%;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            p {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Telas pequenas*/
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 2.1rem;
+            }
+
+            p {
+                font-size: 1.15rem;
+            }
+        }
+
+        /* Telas grandes */
+        @media (min-width: 1200px) {
+            .box {
+                max-width: 650px;
+            }
+
+            h1 {
+                font-size: 4rem;
+            }
+
+            p {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1 id="titulo"></h1>
+        <p id="hora"></p>
+        <p id="data"></p>
+        <p id="diaTipo"></p>
+        <p id="frase"></p>
+    </div>
+
+    <script>
+        function mudar() {
+            function atualizarHoraECor() {
+                const agora = new Date();
+                const hora = agora.getHours();
+                const minutos = agora.getMinutes().toString().padStart(2, '0');
+                const segundos = agora.getSeconds().toString().padStart(2, '0');
+
+                const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const dataFormatada = agora.toLocaleDateString("pt-BR", opcoes);
+                const diaSemana = agora.getDay();
+
+                let gradiente;
+                let mensagem;
+                let frasesDoPeriodo;
+                let tipoDia;
+
+                if (hora >= 6 && hora < 12) {
+                    gradiente = "linear-gradient(to bottom, #fffb00ff, #ffdd00cc)";
+                    mensagem = "Bom dia! ☀️";
+                    frasesDoPeriodo = [
+                        "Bom dia! Comece seu dia com energia!",
+                        "A manhã é para novos começos.",
+                        "Que seu dia seja produtivo e feliz!"
+                    ];
+                } else if (hora >= 12 && hora < 18) {
+                    gradiente = "linear-gradient(to bottom, #ffa600ff, #ffa600be)";
+                    mensagem = "Boa tarde! 🌤️";
+                    frasesDoPeriodo = [
+                        "Boa tarde! Mantenha o foco.",
+                        "Aproveite essa linda tarde.",
+                        "O melhor da tarde é a motivação."
+                    ];
+                } else if (hora >= 18 && hora < 23) {
+                    gradiente = "linear-gradient(to bottom, #016cd8ff, #001b3fff)";
+                    mensagem = "Boa noite! 🌑";
+                    frasesDoPeriodo = [
+                        "Boa noite! Hora de relaxar.",
+                        "Descanse bem para um novo dia.",
+                        "Noite calma, mente tranquila."
+                    ];
+                } else {
+                    gradiente = "linear-gradient(to bottom, #3d6666ff, #272727ff)";
+                    mensagem = "Hora de Acordar! 🌘";
+                    frasesDoPeriodo = [
+                        "A madrugada é para os sonhadores.",
+                        "Hora de recarregar as energias.",
+                        "Silêncio e paz na madrugada."
+                    ];
+                }
+
+                if (diaSemana === 0 || diaSemana === 6) {
+                    tipoDia = "🎉Hoje é fim de semana! Aproveite para descansar.";
+                } else {
+                    tipoDia = "😒💼Hoje é dia útil, foco nas atividades!";
+                }
+
+                document.body.style.background = gradiente;
+                document.getElementById("titulo").textContent = mensagem;
+                document.getElementById("data").textContent = `📆 ${dataFormatada}`;
+                document.getElementById("hora").textContent = `Agora são ${hora}:${minutos}:${segundos}`;
+                document.getElementById("diaTipo").innerHTML = tipoDia;
+
+                const fraseAleatoria = frasesDoPeriodo[Math.floor(Math.random() * frasesDoPeriodo.length)];
+                document.getElementById("frase").textContent = fraseAleatoria;
+            }
+
+            setInterval(() => {
+                const agora = new Date();
+                const hora = agora.getHours();
+                const minutos = agora.getMinutes().toString().padStart(2, '0');
+                const segundos = agora.getSeconds().toString().padStart(2, '0');
+                document.getElementById("hora").textContent = `Agora são ${hora}:${minutos}:${segundos}`;
+            }, 1000);
+
+            setInterval(atualizarHoraECor, 7000);
+            atualizarHoraECor();
+        }
+
+        document.addEventListener('DOMContentLoaded', mudar);
+    </script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("service-worker.js")
+                .then(() => console.log("Service Worker registrado"))
+                .catch(err => console.log("Erro ao registrar o Service Worker:", err));
+        }
+    </script>
+
+</body>
+
+</html>
